@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090719">
+<title>Find My Hidden Talent — The Innerverse</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--ink:#f7f2ff;--muted:#b8afce;--violet:#a98aff;--cyan:#70e3ff;--pink:#ff83d0;--glass:rgba(25,19,54,.72);--line:rgba(199,174,255,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:#080614;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 18% 18%,#39206e 0,transparent 35%),radial-gradient(ellipse at 85% 70%,#123f5b 0,transparent 35%),linear-gradient(145deg,#080614,#100b25 55%,#080e1d)}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.65}body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.18;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.aurora{position:fixed;z-index:-1;width:340px;height:340px;border-radius:50%;filter:blur(110px);opacity:.24;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}.a1{background:#9a5cff;top:4%;left:-170px}.a2{background:#28c9ed;right:-180px;bottom:0;animation-delay:-6s}@keyframes drift{to{transform:translate(80px,55px) scale(1.15)}}
+header{max-width:1180px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font:700 14px 'Space Grotesk',sans-serif;letter-spacing:.4px}.logo{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#c1a1ff,#56d8ff);color:#130d2b;font-size:24px;box-shadow:0 0 32px #9c74ff66}.brand small{display:block;color:#a89cbd;font:600 9px 'DM Sans';letter-spacing:2px;margin-top:3px}
+.head-actions{display:flex;gap:8px}.chip{border:1px solid var(--line);background:#ffffff0b;color:#e9e0ff;border-radius:99px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;backdrop-filter:blur(12px);transition:.2s}.chip:hover{border-color:#b59aff;transform:translateY(-2px)}
+main{max-width:1180px;margin:18px auto 80px;padding:0 24px}.hero{min-height:500px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #b99bff50;background:#a78bfa12;border-radius:99px;padding:8px 13px;color:#d6c7ff;font-size:10px;font-weight:800;letter-spacing:1.8px}.live{width:7px;height:7px;background:#73f2c3;border-radius:50%;box-shadow:0 0 12px #73f2c3}
+h1{font:700 clamp(48px,7.3vw,86px)/.96 'Space Grotesk',sans-serif;letter-spacing:-5px;margin:24px 0 19px}.shine{background:linear-gradient(100deg,#fff 0%,#c5a4ff 45%,#6ee5ff 85%);background-clip:text;color:transparent}.hero-copy>p{max-width:520px;color:var(--muted);line-height:1.8;font-size:15px}.primary{border:0;border-radius:14px;padding:16px 22px;margin-top:19px;color:#110a28;background:linear-gradient(100deg,#c7a7ff,#6be1ff);font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 12px 35px #8b69ff45;transition:.25s}.primary:hover{transform:translateY(-3px);box-shadow:0 18px 45px #8b69ff66}.micro{font-size:11px!important;color:#9389aa!important;margin-top:13px}
+.art{height:440px;position:relative;display:grid;place-items:center;perspective:800px}.orbit{position:absolute;width:330px;height:330px;border:1px solid #b99bff55;border-radius:50%;box-shadow:0 0 80px #8e67ff20,inset 0 0 60px #8e67ff18;animation:rotate 32s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;inset:25px;border:1px solid #66dfff66;border-radius:50%;transform:rotateX(68deg) rotate(38deg)}.orbit:after{inset:58px;transform:rotateY(67deg) rotate(-34deg);border-color:#ff83d066}@keyframes rotate{to{transform:rotate(360deg)}}
+.gem{width:180px;height:205px;position:relative;display:grid;place-items:center;clip-path:polygon(50% 0,91% 21%,100% 69%,50% 100%,0 69%,9% 21%);background:linear-gradient(140deg,#e4d2ffbb 0%,#9066ff88 32%,#52d8ff55 65%,#f58bd988);filter:drop-shadow(0 0 40px #a17cff99);animation:levitate 4s ease-in-out infinite}.gem:before{content:"";position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(145deg,#211641aa,#12132d88)}.gem span{position:relative;font-size:86px;color:#fff;text-shadow:0 0 18px white,0 0 55px #ae86ff;animation:twinkle 2.6s ease-in-out infinite alternate}@keyframes levitate{50%{transform:translateY(-13px) rotateY(8deg)}}@keyframes twinkle{to{transform:scale(1.13);filter:brightness(1.35)}}
+.orbit-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px #a77cff;top:15%;left:22%}.float{position:absolute;padding:12px 15px;border-radius:15px;background:rgba(22,17,48,.82);border:1px solid var(--line);box-shadow:0 16px 40px #0005;backdrop-filter:blur(14px);font-size:11px}.float b{display:block;font-size:13px;margin-bottom:4px}.float small{color:#b5a9d0}.f1{top:12%;left:0}.f2{right:0;bottom:13%}.f3{right:4%;top:8%;font-size:19px}
+.ticker{margin:8px 0 58px;padding:13px 0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18;overflow:hidden;white-space:nowrap;color:#9d92b7;font:700 10px 'Space Grotesk';letter-spacing:2.5px}.ticker span{display:inline-block;padding-left:100%;animation:marquee 27s linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}
+.section-head{text-align:center;margin-bottom:22px}.section-head h2{font:700 27px 'Space Grotesk';margin:0 0 7px}.section-head p{color:var(--muted);font-size:12px;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:62px}.tile{min-height:140px;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#ffffff12,#ffffff04);backdrop-filter:blur(12px);position:relative;overflow:hidden;transition:.25s}.tile:hover{transform:translateY(-5px);border-color:#b49aff77}.tile:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#a47aff22;filter:blur(35px);right:-30px;bottom:-40px}.tile .ico{font-size:24px}.tile b{display:block;margin:12px 0 5px;font-size:14px}.tile p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.quiz{max-width:780px;margin:auto;scroll-margin-top:25px}.quiz-card{position:relative;overflow:hidden;border:1px solid #b49bff4a;border-radius:26px;padding:clamp(22px,5vw,40px);background:linear-gradient(145deg,rgba(30,22,66,.94),rgba(12,22,43,.95));box-shadow:0 25px 90px #0008}.quiz-card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#9668ff22;filter:blur(70px);top:-170px;right:-80px}.qtop{display:flex;justify-content:space-between;color:#bdb2d7;font-size:11px;font-weight:800;letter-spacing:1px;position:relative}.progress{height:5px;background:#ffffff17;border-radius:20px;margin:16px 0 30px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#b18aff,#65e3ff);border-radius:20px;transition:width .4s}.question{font:700 clamp(24px,4vw,34px)/1.2 'Space Grotesk';margin:0 0 10px;position:relative}.hint{color:var(--muted);font-size:12px;margin:0 0 22px;position:relative}.answers{display:grid;gap:10px;position:relative}.answer{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;color:#f5f0ff;font:600 13px 'DM Sans';cursor:pointer;transition:.2s}.answer:hover,.answer.selected{border-color:#81dcff;background:#5bcfff17;transform:translateX(3px)}.letter{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:9px;background:#a78bfa24;color:#d7c6ff;font-weight:800}.qbottom{display:flex;justify-content:space-between;align-items:center;margin-top:24px}.back{border:0;background:transparent;color:#c0b4dc;font-weight:700;cursor:pointer}.next{border:0;border-radius:12px;padding:13px 20px;background:linear-gradient(100deg,#c5a5ff,#68ddff);color:#120b29;font-weight:900;cursor:pointer}.next:disabled{opacity:.35;cursor:not-allowed}
+.result{text-align:center;position:relative}.result-icon{font-size:60px;margin:13px}.result h2{font:700 clamp(29px,5vw,45px) 'Space Grotesk';margin:10px 0}.result p{color:var(--muted);line-height:1.75;font-size:14px}.resultbox{padding:20px;margin:22px 0;text-align:left;border:1px solid var(--line);background:#ffffff09;border-radius:16px}.resultbox b{display:block;color:#d5c5ff;margin-bottom:8px}.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.secondary{border-radius:12px;padding:13px 18px}
+footer{text-align:center;padding:36px 18px 12px;color:#837995;font-size:10px}
+@media(max-width:760px){header{padding:15px}.brand{font-size:12px}.brand small{font-size:8px}main{padding:0 16px;margin-top:8px}.hero{grid-template-columns:1fr;min-height:0;padding:24px 0 0;gap:0}.hero-copy{text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.art{height:300px;order:-1}.orbit{width:245px}.gem{width:135px;height:155px}.gem span{font-size:68px}.f1{left:0;top:9%}.f2{right:0;bottom:8%}.f3{right:2%;top:5%}h1{letter-spacing:-3px}.tiles{grid-template-columns:1fr;margin-bottom:45px}.tile{min-height:0;display:flex;gap:14px;align-items:center}.tile b{margin:0 0 4px}.ticker{margin-bottom:42px}}
+
+/* Expanded discovery sections */
+.explore-wrap{margin:70px 0 64px}
+.galaxy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:25px}
+.galaxy{min-height:205px;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,#ffffff12,#ffffff05);position:relative;overflow:hidden;transition:.25s}
+.galaxy:hover{transform:translateY(-6px);border-color:#85dfff88;box-shadow:0 18px 45px #05031188}
+.galaxy .gicon{font-size:30px;display:block;margin-bottom:18px}
+.galaxy h3{font:700 16px 'Space Grotesk';margin:0 0 8px}
+.galaxy p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.galaxy small{display:inline-block;margin-top:13px;color:#c7b5ff;font-size:9px;letter-spacing:1.1px;font-weight:800}
+.wide-panel{border:1px solid var(--line);border-radius:25px;padding:clamp(22px,4vw,36px);background:linear-gradient(120deg,#24194aaf,#10283a9c);display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin:65px 0}
+.wide-panel h2{font:700 27px 'Space Grotesk';margin:0 0 10px}
+.wide-panel p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}
+.challenge-box{border:1px solid #8bdfff55;border-radius:18px;padding:20px;background:#07132277}
+.challenge-label{font-size:9px;letter-spacing:2px;color:#8fe7ff;font-weight:900}
+#challengeText{font:600 17px/1.5 'Space Grotesk';margin:12px 0 16px;min-height:76px}
+.challenge-box button{border:1px solid #8bdfff66;border-radius:11px;padding:10px 14px;background:#5acfff18;color:#eafaff;font-weight:800;cursor:pointer}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:25px 0 65px}
+.step-card{padding:19px;border-radius:18px;border:1px solid var(--line);background:#ffffff08}
+.step-card strong{display:block;font:700 13px 'Space Grotesk';margin:10px 0 6px}
+.step-card p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.step-num{font:700 11px 'Space Grotesk';color:#8fe7ff;letter-spacing:1px}
+.faq{max-width:850px;margin:60px auto}
+.faq details{border-bottom:1px solid #ffffff20;padding:16px 4px}
+.faq summary{cursor:pointer;font:700 13px 'Space Grotesk';color:#eee6ff}
+.faq details p{color:var(--muted);font-size:12px;line-height:1.75;margin:12px 0 2px}
+.closing-note{text-align:center;padding:30px 20px 10px;color:#b9aed0}
+.closing-note .star{font-size:27px;color:#bda4ff}
+.closing-note h2{font:700 25px 'Space Grotesk';margin:10px 0}
+.closing-note p{font-size:12px;line-height:1.7;max-width:560px;margin:0 auto;color:var(--muted)}
+@media(max-width:760px){.galaxy-grid{grid-template-columns:repeat(2,1fr)}.wide-panel{grid-template-columns:1fr;margin:45px 0}.steps-grid{grid-template-columns:1fr;margin-bottom:45px}.galaxy{min-height:185px}}
+@media(max-width:420px){.galaxy-grid{grid-template-columns:1fr}.galaxy{min-height:0}}
+</style></head><body>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="aurora a1"></div><div class="aurora a2"></div>
+<header><div class="brand"><div class="logo">✧</div><div>FIND MY HIDDEN TALENT<small>THE INNERVERSE PROJECT</small></div></div><div class="head-actions"><button class="chip" id="lang">हिन्दी</button><button class="chip" id="music">♫ Music: Off</button></div></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="live"></span><span data-en="A LITTLE JOURNEY INTO YOU" data-hi="खुद को जानने का एक सफर">A LITTLE JOURNEY INTO YOU</span></div><h1><span data-en="There’s more" data-hi="तुममें छिपा है">There’s more</span><br><span class="shine" data-en="to you." data-hi="कुछ खास।">to you.</span></h1><p data-en="Your best strength might be the one you haven’t noticed yet. Step into your own Innerverse and discover what makes your mind uniquely yours." data-hi="तुम्हारी सबसे बड़ी खूबी शायद वही हो जिस पर तुमने अभी ध्यान नहीं दिया। अपने Innerverse में कदम रखो और जानो तुम्हारी सोच को खास क्या बनाता है।">Your best strength might be the one you haven’t noticed yet. Step into your own Innerverse and discover what makes your mind uniquely yours.</p><button class="primary" id="start"><span data-en="ENTER MY INNERVERSE  ↗" data-hi="अपनी दुनिया में चलो  ↗">ENTER MY INNERVERSE ↗</span></button><p class="micro" data-en="8 questions · 2 minutes · No pressure, just discovery" data-hi="8 सवाल · 2 मिनट · बिना किसी दबाव के">8 questions · 2 minutes · No pressure, just discovery</p></div>
+<div class="art"><div class="orbit"><i class="orbit-dot"></i></div><div class="gem"><span>✦</span></div><div class="float f1"><b>✧ Your mind, your universe</b><small>One of a kind</small></div><div class="float f2"><b>✦ Hidden strengths</b><small>Waiting to be explored</small></div><div class="float f3">✺</div></div></section>
+<div class="ticker"><span>DISCOVER ✦ EXPLORE ✦ CREATE ✦ THINK DIFFERENTLY ✦ DISCOVER ✦ EXPLORE ✦ CREATE ✦ THINK DIFFERENTLY ✦</span></div>
+<div class="section-head"><h2 data-en="A new way to see yourself" data-hi="खुद को देखने का नया तरीका">A new way to see yourself</h2><p data-en="Not a label. A starting point." data-hi="कोई पक्का label नहीं, बस एक शुरुआत।">Not a label. A starting point.</p></div>
+<section class="tiles"><div class="tile"><div class="ico">🧩</div><div><b data-en="The way you think" data-hi="तुम्हारी सोच">The way you think</b><p data-en="Notice how you approach challenges and ideas." data-hi="जानो कि तुम challenges और ideas को कैसे देखते हो।">Notice how you approach challenges and ideas.</p></div></div><div class="tile"><div class="ico">🪄</div><div><b data-en="The things you’re good at" data-hi="तुम्हारी खूबियाँ">The things you’re good at</b><p data-en="Spot strengths that can grow with practice." data-hi="उन खूबियों को पहचानो जिन्हें practice से निखार सकते हो।">Spot strengths that can grow with practice.</p></div></div><div class="tile"><div class="ico">🚀</div><div><b data-en="Where to explore next" data-hi="अब आगे क्या explore करें">Where to explore next</b><p data-en="Get ideas for skills and activities to try." data-hi="नई skills और activities के ideas पाओ।">Get ideas for skills and activities to try.</p></div></div></section>
+
+<section class="explore-wrap" id="galaxies">
+  <div class="section-head">
+    <h2 data-en="Explore your talent galaxies" data-hi="अपनी खूबियों की दुनिया explore करो">Explore your talent galaxies</h2>
+    <p data-en="A strength is not a box. It is a whole universe of possibilities." data-hi="एक खूबी कोई छोटा-सा box नहीं, बल्कि possibilities की पूरी दुनिया है।">A strength is not a box. It is a whole universe of possibilities.</p>
+  </div>
+  <div class="galaxy-grid">
+    <article class="galaxy"><span class="gicon">🔭</span><h3 data-en="Curious Explorer" data-hi="जिज्ञासु खोजी">Curious Explorer</h3><p data-en="You love asking why, finding patterns and learning how the world works." data-hi="तुम सवाल पूछना, patterns ढूँढना और दुनिया को समझना पसंद करते हो।">You love asking why, finding patterns and learning how the world works.</p><small>QUESTION · LEARN · DISCOVER</small></article>
+    <article class="galaxy"><span class="gicon">🎭</span><h3 data-en="Creative Storyteller" data-hi="रचनात्मक कहानीकार">Creative Storyteller</h3><p data-en="You turn feelings and ideas into stories, visuals, music or original concepts." data-hi="तुम feelings और ideas को stories, visuals, music या नए concepts में बदल सकते हो।">You turn feelings and ideas into stories, visuals, music or original concepts.</p><small>IMAGINE · EXPRESS · CREATE</small></article>
+    <article class="galaxy"><span class="gicon">🤝</span><h3 data-en="Team Energiser" data-hi="टीम को जोड़ने वाला">Team Energiser</h3><p data-en="You may enjoy listening, encouraging others and making group efforts work." data-hi="तुम्हें सुनना, दूसरों का हौसला बढ़ाना और टीम के साथ काम करना अच्छा लग सकता है।">You may enjoy listening, encouraging others and making group efforts work.</p><small>LISTEN · SUPPORT · CONNECT</small></article>
+    <article class="galaxy"><span class="gicon">🛠️</span><h3 data-en="Hands-on Maker" data-hi="करके सीखने वाला">Hands-on Maker</h3><p data-en="You learn by trying, building, testing and improving real things." data-hi="तुम कोशिश करके, बनाकर, test करके और सुधार करके सीखते हो।">You learn by trying, building, testing and improving real things.</p><small>TRY · BUILD · IMPROVE</small></article>
+  </div>
+</section>
+
+<section class="wide-panel">
+  <div>
+    <div class="eyebrow"><span class="live"></span><span data-en="YOUR NEXT LITTLE QUEST" data-hi="तुम्हारा अगला छोटा मिशन">YOUR NEXT LITTLE QUEST</span></div>
+    <h2 data-en="One small step can reveal a lot." data-hi="एक छोटा कदम बहुत कुछ सिखा सकता है।">One small step can reveal a lot.</h2>
+    <p data-en="You don't need to discover your entire future today. Pick a tiny experiment, try it, and notice what gives you energy. Tap below for a fresh idea." data-hi="आज ही अपना पूरा future जानना ज़रूरी नहीं। एक छोटा experiment चुनो, उसे आज़माओ और देखो किस काम में मज़ा आता है। नया idea पाने के लिए नीचे tap करो।">You don't need to discover your entire future today. Pick a tiny experiment, try it, and notice what gives you energy. Tap below for a fresh idea.</p>
+  </div>
+  <div class="challenge-box">
+    <div class="challenge-label" data-en="✦ THE SPARK GENERATOR" data-hi="✦ नया आइडिया जनरेटर">✦ THE SPARK GENERATOR</div>
+    <div id="challengeText">Explain one thing you learned recently in three simple sentences.</div>
+    <button id="newChallenge" data-en="Give me another idea ↻" data-hi="एक और idea दो ↻">Give me another idea ↻</button>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><h2 data-en="How your journey works" data-hi="यह सफर कैसे काम करता है">How your journey works</h2><p data-en="Simple, private and pressure-free." data-hi="आसान, private और बिना pressure के।">Simple, private and pressure-free.</p></div>
+  <div class="steps-grid">
+    <div class="step-card"><span class="step-num">01 / NOTICE</span><strong data-en="Answer honestly" data-hi="ईमानदारी से जवाब दो">Answer honestly</strong><p data-en="Choose what feels natural to you, not what sounds impressive." data-hi="वही चुनो जो तुम्हें सच में अपने जैसा लगे, न कि जो सबसे impressive लगे।">Choose what feels natural to you, not what sounds impressive.</p></div>
+    <div class="step-card"><span class="step-num">02 / DISCOVER</span><strong data-en="Explore your result" data-hi="अपना result समझो">Explore your result</strong><p data-en="See one possible strength pattern and ideas you could try next." data-hi="अपनी एक possible strength और आगे आज़माने के ideas देखो।">See one possible strength pattern and ideas you could try next.</p></div>
+    <div class="step-card"><span class="step-num">03 / GROW</span><strong data-en="Experiment and grow" data-hi="आज़माओ और आगे बढ़ो">Experiment and grow</strong><p data-en="Try different activities. Your interests and strengths can change over time." data-hi="अलग-अलग activities आज़माओ। समय के साथ तुम्हारी पसंद और खूबियाँ बदल सकती हैं।">अलग-अलग activities आज़माओ। समय के साथ तुम्हारी पसंद और खूबियाँ बदल सकती हैं。</p></div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="section-head"><h2 data-en="A few things worth knowing" data-hi="कुछ ज़रूरी बातें">A few things worth knowing</h2><p data-en="Quick answers before you begin." data-hi="शुरू करने से पहले कुछ छोटे जवाब।">Quick answers before you begin.</p></div>
+  <details><summary data-en="Is this a scientific or career test?" data-hi="क्या यह scientific या career test है?">Is this a scientific or career test?</summary><p data-en="No. It is a light self-reflection activity made for fun and exploration. It cannot measure your ability or decide your career." data-hi="नहीं। यह fun और self-reflection के लिए एक छोटी activity है। यह तुम्हारी ability नहीं मापती और career तय नहीं करती।">No. It is a light self-reflection activity made for fun and exploration. It cannot measure your ability or decide your career.</p></details>
+  <details><summary data-en="Can I have more than one strength?" data-hi="क्या मुझमें एक से ज़्यादा खूबियाँ हो सकती हैं?">Can I have more than one strength?</summary><p data-en="Absolutely. Most people have a mix of strengths. This quiz simply highlights one pattern from your answers." data-hi="बिल्कुल। ज़्यादातर लोगों में कई तरह की खूबियाँ होती हैं। यह quiz तुम्हारे जवाबों में से बस एक pattern दिखाती है।">Absolutely. Most people have a mix of strengths. This quiz simply highlights one pattern from your answers.</p></details>
+  <details><summary data-en="Do I need to create an account?" data-hi="क्या account बनाना ज़रूरी है?">Do I need to create an account?</summary><p data-en="No account is needed to try the quiz. Your answers are used in this page to show your result." data-hi="Quiz के लिए account की ज़रूरत नहीं है। तुम्हारे जवाब इसी page पर result दिखाने के लिए इस्तेमाल होते हैं।">No account is needed to try the quiz. Your answers are used in this page to show your result.</p></details>
+</section>
+<div class="closing-note"><div class="star">✧ ✦ ✧</div><h2 data-en="Your story is still unfolding." data-hi="तुम्हारी कहानी अभी बन रही है।">Your story is still unfolding.</h2><p data-en="Stay curious. Try new things. Give yourself room to grow. The point is not to fit into a label — it is to keep discovering." data-hi="जिज्ञासु रहो, नई चीज़ें आज़माओ और खुद को आगे बढ़ने का मौका दो। किसी label में fit होना ज़रूरी नहीं — खोज जारी रखना ज़रूरी है।">Stay curious. Try new things. Give yourself room to grow. The point is not to fit into a label — it is to keep discovering.</p></div>
+
+<section class="quiz" id="quiz"><div class="quiz-card" id="card"><div class="qtop"><span id="step">CHAPTER 01 / 08</span><span id="pct">12% EXPLORED</span></div><div class="progress"><div class="bar" id="bar"></div></div><h2 class="question" id="question">When a new challenge appears, what do you do first?</h2><p class="hint" id="hint">Choose what feels most like you. No right or wrong answers.</p><div class="answers" id="answers"></div><div class="qbottom"><button class="back" id="back">← Back</button><button class="next" id="next" disabled>Continue →</button></div></div></section>
+</main><footer>THE INNERVERSE PROJECT · Made for curious minds · For self-reflection and fun, not a scientific assessment.</footer>
+<script>
+const questions=[
+["When a new challenge appears, what do you do first?","जब कोई नई चुनौती आती है, तो तुम सबसे पहले क्या करते हो?",["Break it into logical steps","उसे छोटे logical steps में बाँटता हूँ"],["Imagine unusual possibilities","कुछ अलग possibilities सोचता हूँ"],["Talk it through with someone","किसी से बात करके समझता हूँ"],["Try it hands-on","खुद करके देखता हूँ"]],
+["Which activity makes time fly for you?","कौन-सा काम करते हुए समय का पता नहीं चलता?",["Solving puzzles or figuring things out","Puzzles हल करना या चीज़ें समझना"],["Drawing, writing, music or creating","Drawing, writing, music या create करना"],["Helping or listening to people","लोगों की मदद करना या उनकी बात सुनना"],["Building, testing or exploring","कुछ बनाना, test या explore करना"]],
+["In a group, which role feels natural?","Group में कौन-सा role तुम्हें naturally अच्छा लगता है?",["Planner who organises things","काम को plan और organise करना"],["Idea-maker with fresh concepts","नए और creative ideas देना"],["Connector who brings people together","सबको साथ लेकर चलना"],["Doer who gets things done","काम करके पूरा करवाना"]],
+["What do people often ask you for?","लोग अक्सर तुमसे किस चीज़ के लिए मदद माँगते हैं?",["A clear explanation or solution","साफ explanation या solution"],["A creative idea","Creative idea"],["Advice or encouragement","सलाह या हौसला"],["Practical help","किसी काम में practical help"]],
+["What would you love to learn instantly?","तुम तुरंत कौन-सी skill सीखना चाहोगे?",["Understanding complex systems","मुश्किल systems समझना"],["Creating art, stories or designs","Art, stories या designs बनाना"],["Understanding people deeply","लोगों को गहराई से समझना"],["Mastering a real-world skill","कोई practical skill सीखना"]],
+["When something goes wrong, you…","जब कुछ गलत हो जाता है, तो तुम…",["Find the cause and fix it","कारण ढूँढकर ठीक करते हो"],["Think of a different approach","नया तरीका सोचते हो"],["Check how everyone feels","सबका हाल समझते हो"],["Take action and test a solution","Action लेकर solution आज़माते हो"]],
+["Which compliment feels best?","कौन-सी तारीफ़ सबसे अच्छी लगेगी?",["You are sharp and analytical","तुम बहुत analytical हो"],["You are imaginative and original","तुम creative और original हो"],["You understand people","तुम लोगों को समझते हो"],["You are capable and resourceful","तुम काम के और resourceful हो"]],
+["Which challenge sounds exciting?","कौन-सी चुनौती exciting लगती है?",["Crack a tricky problem","मुश्किल problem solve करना"],["Create something original","कुछ नया create करना"],["Bring people together","लोगों को साथ जोड़ना"],["Turn an idea into reality","Idea को हकीकत बनाना"]]
+];
+const profiles=[
+["The Analytical Mind","🧠","LOGIC · STRATEGY · DISCOVERY","You seem to enjoy understanding how things work. Spotting patterns, asking sharp questions and finding structured solutions may be strengths to explore.","तुम्हें चीज़ों की वजह और उनका तरीका समझना पसंद हो सकता है। Patterns पहचानना और सोच-समझकर solution निकालना तुम्हारी उभरती strength हो सकती है।","Try puzzles, beginner coding, science experiments, strategy games or explaining a complex topic simply."],
+["The Creative Visionary","🎨","IMAGINATION · IDEAS · EXPRESSION","You seem drawn to fresh possibilities and original expression. Stories, design, music and unexpected ideas may bring out your best.","तुम्हारी सोच नए ideas और expression की ओर जा सकती है। Stories, design, music या कुछ नया create करना तुम्हें suit कर सकता है।","Try sketching, storytelling, video editing, design challenges or making something every week."],
+["The People Connector","💜","EMPATHY · COMMUNICATION · TEAMWORK","You seem to notice people and how they feel. Listening, encouraging and bringing people together may be strengths worth developing.","तुम लोगों और उनकी feelings को समझने की ओर झुकाव रखते हो। Listening, communication और teamwork तुम्हारी strengths हो सकती हैं।","Try group activities, debate, peer study groups or practising public speaking."],
+["The Practical Innovator","⚡","ACTION · MAKING · EXPERIMENTING","You may learn best by doing. Building, testing, fixing and turning ideas into something useful could be your zone.","तुम करके सीखना पसंद कर सकते हो। चीज़ें बनाना، test करना और ideas को असल रूप देना तुम्हारी strength हो सकती है।","Try model-making, safe DIY crafts, beginner robotics with adult guidance or small planning projects."]
+];
+let lang="en",n=0,chosen=Array(8).fill(null),ctx=null,musicOn=false,timer=null,k=0;
+const el=id=>document.getElementById(id),txt=(a,b)=>lang==="en"?a:b;
+function draw(){let q=questions[n];el("step").textContent=txt(`CHAPTER ${String(n+1).padStart(2,"0")} / 08`,`अध्याय ${n+1} / 08`);el("pct").textContent=`${Math.round((n+1)/8*100)}% ${txt("EXPLORED","पूरा")}`;el("bar").style.width=((n+1)/8*100)+"%";el("question").textContent=txt(q[0],q[1]);el("hint").textContent=txt("Choose what feels most like you. No right or wrong answers.","जो जवाब तुम्हें अपने जैसा लगे, वही चुनो। सही या गलत कुछ नहीं।");el("answers").innerHTML="";for(let i=0;i<4;i++){let b=document.createElement("button");b.className="answer"+(chosen[n]===i?" selected":"");b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${txt(q[2+i][0],q[2+i][1])}</span>`;b.onclick=()=>{chosen[n]=i;draw()};el("answers").appendChild(b)}el("back").style.visibility=n===0?"hidden":"visible";el("next").disabled=chosen[n]===null;el("next").textContent=txt(n===7?"Reveal My Innerverse ✨":"Continue →",n===7?"मेरा result दिखाओ ✨":"आगे बढ़ें →")}
+const original=el("card").innerHTML;
+function result(){let scores=[0,0,0,0];chosen.forEach(v=>scores[v]++);let best=scores.indexOf(Math.max(...scores)),p=profiles[best];el("card").innerHTML=`<div class="result"><div class="eyebrow"><span class="live"></span>${txt("YOUR INNERVERSE REVEALED","तुम्हारी खोज पूरी हुई")}</div><div class="result-icon">${p[1]}</div><div style="font-size:10px;letter-spacing:2px;color:#c3b3e7;font-weight:800">${p[2]}</div><h2 class="shine">${p[0]}</h2><p>${txt(p[3],p[4])}</p><div class="resultbox"><b>${txt("YOUR NEXT EXPLORATION","अब क्या explore करें")}</b>${p[5]}</div><p style="font-size:11px">${txt("This is a fun reflection, not a fixed label or scientific test. You can have many different strengths.","यह self-reflection के लिए है, कोई पक्का label या scientific test नहीं। तुममें कई तरह की खूबियाँ हो सकती हैं।")}</p><div class="result-actions"><button class="primary" id="again">${txt("Explore Again ↻","फिर से explore करें ↻")}</button><button class="secondary" id="share">${txt("Share result ↗","Result share करें ↗")}</button></div></div>`;el("again").onclick=()=>{chosen=Array(8).fill(null);n=0;el("card").innerHTML=original;draw()};el("share").onclick=()=>{let t=`My Find My Hidden Talent result: ${p[0]} ✨`;if(navigator.share)navigator.share({title:"My Innerverse",text:t,url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t+" "+location.href).then(()=>alert("Copied!"))}}
+el("start").onclick=()=>{el("quiz").scrollIntoView({behavior:"smooth"});draw()};el("next").onclick=()=>{if(chosen[n]===null)return;if(n<7){n++;draw()}else result()};el("back").onclick=()=>{if(n>0){n--;draw()}};
+el("lang").onclick=()=>{lang=lang==="en"?"hi":"en";el("lang").textContent=lang==="en"?"हिन्दी":"English";document.querySelectorAll("[data-en]").forEach(x=>x.textContent=x.dataset[lang]);if(el("question"))draw()};
+
+const sparks=[
+["Explain one thing you learned recently in three simple sentences.","हाल ही में सीखी एक चीज़ को तीन आसान वाक्यों में समझाओ।"],
+["Sketch an imaginary product that solves a tiny everyday problem.","एक ऐसा imaginary product बनाओ जो रोज़ की छोटी problem solve करे।"],
+["Ask someone what they enjoy learning and listen without interrupting.","किसी से पूछो कि उन्हें क्या सीखना पसंद है और बिना टोके सुनो।"],
+["Find three different ways to solve one simple everyday problem.","रोज़ की एक छोटी problem के तीन अलग solutions सोचो।"],
+["Make a mini photo-story using five objects around you.","अपने आसपास की पाँच चीज़ों से एक mini photo-story बनाओ।"],
+["Teach a friend or family member a small skill you know.","किसी friend या family member को अपनी कोई छोटी skill सिखाओ।"],
+["Build a paper model or organise a tiny space in a new way.","कागज़ का model बनाओ या किसी छोटी जगह को नए तरीके से सजाओ।"],
+["Write down five questions about a topic that makes you curious.","जिस topic में interest है, उस पर पाँच सवाल लिखो।"]
+];
+let sparkIndex=0;
+el("newChallenge").onclick=()=>{
+  sparkIndex=(sparkIndex+1+Math.floor(Math.random()*(sparks.length-1)))%sparks.length;
+  el("challengeText").textContent=txt(sparks[sparkIndex][0],sparks[sparkIndex][1]);
+};
+
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,987.77,880,783.99,659.25,587.33];
+function note(freq,dur,at){let o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type="sine";o.frequency.setValueAtTime(freq,at);f.type="lowpass";f.frequency.value=1500;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.045,at+.035);g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+dur+.04)}
+function play(){if(!musicOn||!ctx)return;let t=ctx.currentTime;note(melody[k%melody.length],1.6,t);if(k%4===0)note(melody[(k+4)%melody.length]/2,2.5,t+.02);k++;timer=setTimeout(play,760)}
+function stopMusic(){
+  musicOn=false;
+  clearTimeout(timer);
+  if(ctx && ctx.state!=="closed") ctx.suspend().catch(()=>{});
+  el("music").textContent=txt("♫ Music: Off","♫ Music: बंद");
+}
+el("music").onclick=async()=>{
+  if(!musicOn){
+    ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+    await ctx.resume();
+    musicOn=true;
+    el("music").textContent=txt("♫ Music: On","♫ Music: चालू");
+    play();
+  }else stopMusic();
+};
+// Stop audio as soon as the page is hidden, the app is backgrounded, or it is closed.
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic()});
+window.addEventListener("pagehide",stopMusic);
+window.addEventListener("beforeunload",stopMusic);
+window.addEventListener("blur",()=>{if(document.visibilityState==="hidden")stopMusic()});
+
+// A quiet animated constellation field gives the page its own visual identity.
+(()=>{
+ const canvas=document.getElementById("starfield"), c=canvas.getContext("2d");
+ let w=0,h=0,dots=[],raf=0;
+ function resize(){
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   w=window.innerWidth;h=window.innerHeight;
+   canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+   canvas.style.width=w+"px";canvas.style.height=h+"px";
+   c.setTransform(dpr,0,0,dpr,0,0);
+   const count=Math.min(75,Math.max(28,Math.floor(w*h/17000)));
+   dots=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.25,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.16,phase:Math.random()*6}));
+ }
+ function frame(t){
+   c.clearRect(0,0,w,h);
+   for(let i=0;i<dots.length;i++){
+     const a=dots[i];a.x+=a.vx;a.y+=a.vy;
+     if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+     const alpha=.28+.42*(.5+.5*Math.sin(t*.001+a.phase));
+     c.beginPath();c.arc(a.x,a.y,a.r,0,Math.PI*2);c.fillStyle=`rgba(205,190,255,${alpha})`;c.fill();
+     for(let j=i+1;j<dots.length;j++){
+       const b=dots[j],dx=a.x-b.x,dy=a.y-b.y,dist=Math.hypot(dx,dy);
+       if(dist<105){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.strokeStyle=`rgba(137,190,255,${(1-dist/105)*.13})`;c.lineWidth=.7;c.stroke()}
+     }
+   }
+   raf=requestAnimationFrame(frame);
+ }
+ resize();window.addEventListener("resize",resize);raf=requestAnimationFrame(frame);
+})();
+draw();
+</script></body></html>
