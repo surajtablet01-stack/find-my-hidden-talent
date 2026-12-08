@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b2b">
+<title>Find My Hidden Talent</title>
+<style>
+:root{--bg:#0b0820;--panel:#151033;--panel2:#1d1744;--text:#f5f3ff;--muted:#b8b1d8;--blue:#42b7ff;--purple:#9b72ff;--line:#33285e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#29205d 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;cursor:pointer}.wrap{max-width:980px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 30px}.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--blue)}.lang,.btn{border:1px solid var(--line);background:#211a49;color:var(--text);border-radius:12px;padding:10px 14px}.hero{padding:38px 0 28px}.eyebrow{color:#9edcff;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,62px);line-height:1.05;margin:12px 0}.gradient{background:linear-gradient(90deg,#fff,#83d7ff,#b79bff);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);max-width:650px;font-size:18px}.panel{background:linear-gradient(145deg,rgba(29,23,68,.96),rgba(18,14,43,.96));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 60px #05031366}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.feature{background:#100d2b;border:1px solid var(--line);border-radius:15px;padding:15px}.feature b{display:block;margin-bottom:4px}.feature small{color:var(--muted)}.btn.primary{background:linear-gradient(100deg,#6550e8,#167edc);border:0;font-weight:750;padding:13px 20px}.btn:disabled{opacity:.45;cursor:not-allowed}.hide{display:none!important}.progress{height:8px;background:#0c0922;border-radius:20px;overflow:hidden;margin:12px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));transition:width .2s}.qmeta{color:#9edcff;font-size:13px;font-weight:700}.question{font-size:clamp(21px,4vw,28px);margin:12px 0 20px}.answers{display:grid;gap:10px}.answer{display:block;text-align:left;width:100%;padding:14px 16px;background:#100d2b;color:var(--text);border:1px solid var(--line);border-radius:13px}.answer.selected{border-color:var(--blue);background:#182b50;box-shadow:0 0 0 1px var(--blue)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.result-title{font-size:clamp(28px,5vw,42px);margin:8px 0}.score{font-size:46px;font-weight:850;color:#8edaff}.tag{display:inline-block;border:1px solid #4b3d85;background:#21194a;color:#d9d0ff;padding:5px 10px;border-radius:99px;font-size:13px}.note{font-size:13px;color:var(--muted)}.footer{padding:26px 0;color:#8f87b4;font-size:12px}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.result-box{background:#100d2b;border:1px solid var(--line);border-radius:14px;padding:14px}.result-box b{display:block;color:#a9dcff}.result-box p{margin:6px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:650px){.features{grid-template-columns:1fr}.panel{padding:18px}.result-grid{grid-template-columns:1fr}.hero{padding-top:20px}.row{align-items:stretch}.row button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">✦ FIND MY <span>HIDDEN TALENT</span></div>
+  <button class="lang" id="langBtn" type="button">हिन्दी</button>
+</header>
+<main>
+<section id="home">
+  <div class="hero">
+    <div class="eyebrow" data-en="A little discovery starts here" data-hi="खुद को जानने की शुरुआत">A little discovery starts here</div>
+    <h1 data-en="Discover the strengths <span class='gradient'>you may overlook.</span>" data-hi="अपनी उन खूबियों को जानें <span class='gradient'>जिन पर ध्यान नहीं गया।</span>">Discover the strengths <span class="gradient">you may overlook.</span></h1>
+    <p class="lead" data-en="Answer 8 thoughtful questions and get a playful snapshot of your preferences, strengths and possible areas to explore." data-hi="8 सवालों के जवाब दें और अपनी पसंद, खूबियों और आगे खोजने लायक क्षेत्रों की एक मज़ेदार झलक पाएं।">Answer 8 thoughtful questions and get a playful snapshot of your preferences, strengths and possible areas to explore.</p>
+  </div>
+  <div class="panel">
+    <span class="tag" data-en="2–3 minutes · No sign-up" data-hi="2–3 मिनट · साइन-अप नहीं">2–3 minutes · No sign-up</span>
+    <div class="features">
+      <div class="feature"><b data-en="Your strengths" data-hi="आपकी खूबियां">Your strengths</b><small data-en="See what your answers suggest." data-hi="जानें आपके जवाब क्या संकेत देते हैं।">See what your answers suggest.</small></div>
+      <div class="feature"><b data-en="Your style" data-hi="आपका तरीका">Your style</b><small data-en="Explore how you like to approach tasks." data-hi="जानें आप काम कैसे करना पसंद करते हैं।">Explore how you like to approach tasks.</small></div>
+      <div class="feature"><b data-en="Ideas to explore" data-hi="आगे क्या खोजें">Ideas to explore</b><small data-en="Get small next steps, not labels." data-hi="लेबल नहीं, छोटे अगले कदम पाएं।">Get small next steps, not labels.</small></div>
+    </div>
+    <button class="btn primary" id="startBtn" data-en="Start my discovery →" data-hi="खोज शुरू करें →">Start my discovery →</button>
+    <p class="note" data-en="For self-reflection and fun. This is not a scientific, clinical or career assessment." data-hi="यह आत्म-चिंतन और मनोरंजन के लिए है। यह वैज्ञानिक, चिकित्सीय या करियर मूल्यांकन नहीं है।">For self-reflection and fun. This is not a scientific, clinical or career assessment.</p>
+  </div>
+</section>
+<section id="quiz" class="panel hide">
+  <div class="qmeta" id="qmeta">QUESTION 1 OF 8</div><div class="progress"><div class="bar" id="bar"></div></div>
+  <h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+  <div class="row"><button class="btn" id="backBtn" data-en="← Back" data-hi="← वापस">← Back</button><button class="btn primary" id="nextBtn" disabled data-en="Next →" data-hi="आगे →">Next →</button></div>
+</section>
+<section id="result" class="panel hide">
+  <span class="tag" data-en="Your discovery snapshot" data-hi="आपकी खोज का नतीजा">Your discovery snapshot</span>
+  <div class="score" id="score">0%</div>
+  <h2 class="result-title" id="resultTitle"></h2>
+  <p class="lead" id="resultDesc"></p>
+  <div class="result-grid" id="resultGrid"></div>
+  <p class="note" data-en="This is a light self-reflection quiz, not a validated test or a fixed judgement of your abilities. Your interests and skills can change with practice." data-hi="यह आत्म-चिंतन के लिए एक हल्का क्विज़ है, प्रमाणित टेस्ट या आपकी क्षमताओं का अंतिम फैसला नहीं। अभ्यास से आपकी रुचियां और कौशल बदल सकते हैं।">This is a light self-reflection quiz, not a validated test or a fixed judgement of your abilities. Your interests and skills can change with practice.</p>
+  <div class="row"><button class="btn" id="retryBtn" data-en="Try again" data-hi="फिर से करें">Try again</button><button class="btn primary" id="shareBtn" data-en="Share result" data-hi="नतीजा शेयर करें">Share result</button></div>
+</section>
+</main>
+<footer class="footer">FIND MY HIDDEN TALENT · A self-discovery experience. No account or personal details required.</footer>
+</div>
+<script>
+const questions=[
+ {en:"When you face a new challenge, what do you naturally do first?",hi:"जब आपके सामने नई चुनौती आती है, तो आप सबसे पहले क्या करते हैं?",a:[["Break it into steps","इसे छोटे चरणों में बांटता/बांटती हूं"],["Imagine unusual possibilities","अलग-अलग संभावनाओं की कल्पना करता/करती हूं"],["Talk it through with someone","किसी से बात करके समझता/समझती हूं"],["Try it hands-on","सीधे करके देखता/देखती हूं"]],s:[0,1,2,3]},
+ {en:"Which activity sounds most satisfying?",hi:"इनमें से कौन-सी गतिविधि सबसे अच्छी लगेगी?",a:[["Solving a tricky puzzle","मुश्किल पहेली सुलझाना"],["Making something original","कुछ नया और अनोखा बनाना"],["Helping a group work together","समूह को मिलकर काम करने में मदद करना"],["Building or fixing something","कुछ बनाना या ठीक करना"]],s:[0,1,2,3]},
+ {en:"In a group project, which role do you often prefer?",hi:"ग्रुप प्रोजेक्ट में आप कौन-सी भूमिका पसंद करते हैं?",a:[["Planner and organiser","योजना बनाने और व्यवस्थित करने वाला"],["Idea generator","नए विचार देने वाला"],["Communicator and encourager","बातचीत और हौसला बढ़ाने वाला"],["Practical problem-solver","व्यावहारिक समस्या सुलझाने वाला"]],s:[0,1,2,3]},
+ {en:"What do you notice most in a new place?",hi:"नई जगह पर आप सबसे पहले क्या नोटिस करते हैं?",a:[["Patterns and how things work","पैटर्न और चीजें कैसे काम करती हैं"],["Colours, design and details","रंग, डिज़ाइन और बारीकियां"],["People and their moods","लोग और उनका मूड"],["Tools, objects and possibilities","औज़ार, वस्तुएं और संभावनाएं"]],s:[0,1,2,3]},
+ {en:"Which compliment would mean the most to you?",hi:"कौन-सी तारीफ आपको सबसे अच्छी लगेगी?",a:[["You think clearly","आप साफ़ और तार्किक सोचते हैं"],["You are full of imagination","आपकी कल्पनाशक्ति अच्छी है"],["You understand people","आप लोगों को अच्छी तरह समझते हैं"],["You make things happen","आप काम को पूरा करवा लेते हैं"]],s:[0,1,2,3]},
+ {en:"When learning something new, you prefer to…",hi:"कुछ नया सीखते समय आप क्या पसंद करते हैं?",a:[["Understand the logic behind it","उसके पीछे का तर्क समझना"],["Experiment with ideas","विचारों के साथ प्रयोग करना"],["Discuss it with others","दूसरों के साथ चर्चा करना"],["Practise by doing","खुद करके अभ्यास करना"]],s:[0,1,2,3]},
+ {en:"Which challenge would you choose for fun?",hi:"मनोरंजन के लिए आप कौन-सी चुनौती चुनेंगे?",a:[["A strategy or logic challenge","रणनीति या तर्क की चुनौती"],["A drawing or invention prompt","चित्र बनाने या आविष्कार की चुनौती"],["A team communication game","टीम बातचीत वाला खेल"],["A build-it-yourself challenge","खुद कुछ बनाने की चुनौती"]],s:[0,1,2,3]},
+ {en:"What kind of project would you be excited to start?",hi:"किस तरह का प्रोजेक्ट शुरू करने में आपको उत्साह होगा?",a:[["Researching and analysing a question","किसी सवाल पर रिसर्च और विश्लेषण"],["Creating a story, design or concept","कहानी, डिज़ाइन या नया कॉन्सेप्ट बनाना"],["Organising an event or community","कार्यक्रम या समुदाय व्यवस्थित करना"],["Making a useful object or prototype","उपयोगी चीज़ या प्रोटोटाइप बनाना"]],s:[0,1,2,3]}
+];
+const types=[
+ {en:"The Analytical Explorer",hi:"विश्लेषण करने वाला खोजी",desc:"Your choices lean toward logic, patterns and understanding how things work.",hiDesc:"आपके जवाब तर्क, पैटर्न और चीज़ों को समझने की ओर झुकाव दिखाते हैं।",strength:"Structured thinking",hiStrength:"व्यवस्थित सोच",try:"Try puzzles, beginner coding or a small research project.",hiTry:"पहेलियां, शुरुआती कोडिंग या छोटा रिसर्च प्रोजेक्ट आज़माएं।"},
+ {en:"The Creative Inventor",hi:"रचनात्मक आविष्कारक",desc:"Your choices lean toward imagination, originality and exploring possibilities.",hiDesc:"आपके जवाब कल्पना, मौलिकता और नई संभावनाएं खोजने की ओर झुकाव दिखाते हैं।",strength:"Idea generation",hiStrength:"नए विचार बनाना",try:"Try sketching, storytelling, design or inventing a simple game.",hiTry:"स्केचिंग, कहानी, डिज़ाइन या एक छोटा गेम बनाना आज़माएं।"},
+ {en:"The People Connector",hi:"लोगों से जुड़ने वाला",desc:"Your choices lean toward communication, teamwork and understanding others.",hiDesc:"आपके जवाब बातचीत, टीमवर्क और दूसरों को समझने की ओर झुकाव दिखाते हैं।",strength:"Communication",hiStrength:"बातचीत और सहयोग",try:"Try a team activity, peer mentoring or presenting an idea.",hiTry:"टीम गतिविधि, सहपाठी की मदद या अपना विचार प्रस्तुत करना आज़माएं।"},
+ {en:"The Practical Maker",hi:"व्यावहारिक निर्माता",desc:"Your choices lean toward hands-on learning, building and making ideas real.",hiDesc:"आपके जवाब करके सीखने, चीज़ें बनाने और विचारों को वास्तविक रूप देने की ओर झुकाव दिखाते हैं।",strength:"Hands-on problem solving",hiStrength:"करके समस्या सुलझाना",try:"Try a safe DIY craft, model-building or a simple prototype.",hiTry:"सुरक्षित DIY क्राफ्ट, मॉडल बनाना या छोटा प्रोटोटाइप आज़माएं।"}
+];
+let lang="en",idx=0,answers=Array(questions.length).fill(null),lastType=0;
+const $=id=>document.getElementById(id);
+function setLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-en]").forEach(el=>{el.innerHTML=el.dataset[lang]});$("langBtn").textContent=lang==="en"?"हिन्दी":"English";if(!$("quiz").classList.contains("hide"))renderQ();if(!$("result").classList.contains("hide"))renderResult(lastType)}
+$("langBtn").onclick=()=>{lang=lang==="en"?"hi":"en";setLang()};
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+$("startBtn").onclick=()=>{idx=0;answers.fill(null);show("quiz");renderQ()};
+function renderQ(){let q=questions[idx];$("qmeta").textContent=(lang==="en"?`QUESTION ${idx+1} OF ${questions.length}`:`सवाल ${idx+1} / ${questions.length}`);$("bar").style.width=((idx+1)/questions.length*100)+"%";$("question").textContent=q[lang];$("answers").innerHTML="";q.a.forEach((a,i)=>{let b=document.createElement("button");b.className="answer"+(answers[idx]===i?" selected":"");b.textContent=a[lang];b.onclick=()=>{answers[idx]=i;renderQ()};$("answers").appendChild(b)});$("backBtn").disabled=idx===0;$("nextBtn").disabled=answers[idx]===null;$("nextBtn").textContent=idx===questions.length-1?(lang==="en"?"See my result →":"नतीजा देखें →"):(lang==="en"?"Next →":"आगे →")}
+$("backBtn").onclick=()=>{if(idx>0){idx--;renderQ()}};
+$("nextBtn").onclick=()=>{if(answers[idx]===null)return;if(idx<questions.length-1){idx++;renderQ()}else{calculate();show("result")}};
+function calculate(){let scores=[0,0,0,0];answers.forEach((a,i)=>scores[questions[i].s[a]]++);lastType=scores.indexOf(Math.max(...scores));renderResult(lastType)}
+function renderResult(t){let x=types[t];$("score").textContent=(Math.round(Math.max(...[0,1,2,3].map(k=>answers.filter((a,i)=>questions[i].s[a]===k).length))/questions.length*100))+"%";$("resultTitle").textContent=x[lang];$("resultDesc").textContent=x[lang==="en"?"desc":"hiDesc"];$("resultGrid").innerHTML="";let items=[[lang==="en"?"A strength to explore":"खोजने लायक खूबी",x[lang==="en"?"strength":"hiStrength"]],[lang==="en"?"A next step":"अगला कदम",x[lang==="en"?"try":"hiTry"]]];items.forEach(([a,b])=>{let d=document.createElement("div");d.className="result-box";let strong=document.createElement("b");strong.textContent=a;let p=document.createElement("p");p.textContent=b;d.append(strong,p);$("resultGrid").appendChild(d)})}
+$("retryBtn").onclick=()=>{show("home")};
+$("shareBtn").onclick=async()=>{let txt=(lang==="en"?"My discovery result: ":"मेरा नतीजा: ")+types[lastType][lang]+" — Find My Hidden Talent";if(navigator.share){try{await navigator.share({title:"Find My Hidden Talent",text:txt})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(txt);$("shareBtn").textContent=lang==="en"?"Copied!":"कॉपी हो गया!"}else{prompt("Copy your result",txt)}};
+</script>
+</body>
+</html>
